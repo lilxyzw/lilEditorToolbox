@@ -27,13 +27,12 @@ namespace jp.lilxyzw.editortoolbox
 
         private static void Resolve()
         {
-            toolbarExtensionComponents = new List<IToolbarExtensionComponent>();
-            toolbarExtensionComponents.AddRange(types.Where(t => EditorToolboxSettings.instance.toolbarComponents.Contains(t.FullName)).Select(t => (IToolbarExtensionComponent)Activator.CreateInstance(t)).OrderBy(c => c.Priority));
+            toolbarExtensionComponents ??= types.Where(t => EditorToolboxSettings.instance.toolbarComponents.Contains(t.FullName)).Select(t => (IToolbarExtensionComponent)Activator.CreateInstance(t)).OrderBy(c => c.Priority).ToList();
 
             foreach(var element in addedElements)
             {
-                if(leftElement.Contains(element)) leftElement.Remove(element);
-                if(rightElement.Contains(element)) rightElement.Remove(element);
+                if(element != null && leftElement.Contains(element)) leftElement.Remove(element);
+                if(element != null && rightElement.Contains(element)) rightElement.Remove(element);
             }
             addedElements.Clear();
 
@@ -61,7 +60,7 @@ namespace jp.lilxyzw.editortoolbox
         {
             EditorApplication.update -= GetVisualElements;
             EditorApplication.update += GetVisualElements;
-            EditorToolboxSettingsEditor.update += Resolve;
+            EditorToolboxSettingsEditor.update -= Resolve;
             EditorToolboxSettingsEditor.update += Resolve;
         }
 
@@ -71,9 +70,26 @@ namespace jp.lilxyzw.editortoolbox
             if(rootVisualElement == null) return;
             leftElement = rootVisualElement.Q("ToolbarZoneLeftAlign");
             rightElement = rootVisualElement.Q("ToolbarZoneRightAlign");
-            if(toolbarExtensionComponents == null) Resolve();
+            if (leftElement == null || rightElement == null) return;
+            Resolve();
             EditorApplication.update -= GetVisualElements;
         }
+
+        #if LIL_HARMONY
+        [HarmonyLib.HarmonyPatch]
+        private class Patch
+        {
+            [HarmonyLib.HarmonyTargetMethod]
+            private static MethodBase TargetMethod() => HarmonyLib.AccessTools.Method(HarmonyLib.AccessTools.TypeByName("UnityEditor.Toolbar"), "CreateContents");
+
+            [HarmonyLib.HarmonyPostfix]
+            private static void Postfix(object __instance)
+            {
+                EditorApplication.update -= GetVisualElements;
+                EditorApplication.update += GetVisualElements;
+            }
+        }
+        #endif
     }
 }
 #endif

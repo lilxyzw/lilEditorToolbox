@@ -99,20 +99,28 @@ namespace jp.lilxyzw.editortoolbox
         }
     }
 
-    [CustomEditor(typeof(Material))]
-    internal class Grimoire4Material : MaterialEditor
+    internal static class Grimoire4Material
     {
-        private readonly List<GUIDLibrary> libs = new List<GUIDLibrary>();
-        private bool isScanned = false;
-        private Shader shader;
-        public override void OnInspectorGUI()
+        private static readonly List<GUIDLibrary> libs = new List<GUIDLibrary>();
+        private static bool isScanned = false;
+        private static Shader shader;
+
+        [InitializeOnLoadMethod]
+        private static void GrimoireMaterialHeader()
         {
-            shader = ((Material)target).shader;
-            if(shader && shader.name != "Hidden/InternalErrorShader") base.OnInspectorGUI();
-            if(!File.Exists(Grimoire.PATH_DATABASE)) return;
-            if(!isScanned)
+            Editor.finishedDefaultHeaderGUI -= OnInspectorGUI;
+            Editor.finishedDefaultHeaderGUI += OnInspectorGUI;
+        }
+
+        private static void OnInspectorGUI(Editor editor)
+        {
+            if (!editor.target || editor.target is not Material) return;
+            shader = ((Material)editor.target).shader;
+            if (shader && shader.name != "Hidden/InternalErrorShader") return;
+            if (!File.Exists(Grimoire.PATH_DATABASE)) return;
+            if (!isScanned)
             {
-                Grimoire.Scan(serializedObject, libs);
+                Grimoire.Scan(editor.serializedObject, libs);
                 isScanned = true;
             }
             Grimoire.OnGUI(libs);

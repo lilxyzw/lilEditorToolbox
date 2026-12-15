@@ -1,4 +1,4 @@
-#if LIL_VRCSDK3
+#if LIL_VRCSDK
 using jp.lilxyzw.editortoolbox.runtime;
 using UnityEngine;
 using VRC.SDKBase.Editor.BuildPipeline;

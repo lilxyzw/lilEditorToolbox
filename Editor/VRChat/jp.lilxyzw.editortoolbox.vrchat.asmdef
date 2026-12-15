@@ -1,6 +1,6 @@
 {
     "name": "jp.lilxyzw.editortoolbox.vrchat",
-    "rootNamespace": "",
+    "rootNamespace": "jp.lilxyzw.editortoolbox.vrchat",
     "references": [
         "jp.lilxyzw.editortoolbox.runtime",
         "VRC.SDKBase"
@@ -11,14 +11,21 @@
     "excludePlatforms": [],
     "allowUnsafeCode": false,
     "overrideReferences": false,
-    "precompiledReferences": [],
+    "precompiledReferences": [
+        "0Harmony.dll"
+    ],
     "autoReferenced": false,
     "defineConstraints": [],
     "versionDefines": [
         {
             "name": "com.vrchat.base",
             "expression": "",
-            "define": "LIL_VRCSDK3"
+            "define": "LIL_VRCSDK"
+        },
+        {
+            "name": "com.vrchat.avatars",
+            "expression": "",
+            "define": "LIL_VRCSDKA"
         }
     ],
     "noEngineReferences": false

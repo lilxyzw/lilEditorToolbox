@@ -89,6 +89,8 @@ namespace jp.lilxyzw.editortoolbox
         public MouseButton hierarchyMouseButton = MouseButton.Left;
         [Tooltip("Displays Layer and Tag side by side.")]
         public bool hierarchyLayerAndTagSideBySide = false;
+        [Tooltip("Calculate including the polygon count of child objects.")]
+        public bool hierarchyIncludeChildObjectPolygons = false;
         [DocsGetStrings(typeof(HierarchyExtension), "GetNameAndTooltips")]
         public string[] hierarchyComponents = new string[]{};
 

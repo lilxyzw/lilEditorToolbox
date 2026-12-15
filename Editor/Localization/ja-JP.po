@@ -448,6 +448,12 @@ msgstr "LayerとTagを横並びに"
 msgid "Displays Layer and Tag side by side."
 msgstr "LayerとTagを横並びに表示します。"
 
+msgid "Hierarchy Include Child Object Polygons"
+msgstr "子のオブジェクトのポリゴン数を含める"
+
+msgid "Calculate including the polygon count of child objects."
+msgstr "子のオブジェクトのポリゴン数を含めて計算します。"
+
 msgid "Hierarchy Spacer"
 msgstr "余白の挿入"
 
@@ -501,6 +507,12 @@ msgstr "LayerとTag"
 
 msgid "Displays the layer and tag of an object."
 msgstr "オブジェクトのLayerとTagを表示します。"
+
+msgid "Polygon Counter"
+msgstr "ポリゴン数"
+
+msgid "Displays the polygon count of the object."
+msgstr "オブジェクトのポリゴン数を表示します。"
 
 
 

@@ -8,5 +8,6 @@ using jp.lilxyzw.editortoolbox;
     typeof(ComponentsDrawer),
     typeof(EditorOnlyLabel),
     typeof(HierarchyLine),
-    typeof(LayerAndTag)
+    typeof(LayerAndTag),
+    typeof(PolygonCounter)
 )]

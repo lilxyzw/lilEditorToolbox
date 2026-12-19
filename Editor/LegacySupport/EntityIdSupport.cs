@@ -17,6 +17,7 @@ namespace jp.lilxyzw.editortoolbox
         public static Object EntityIdToObject(EntityId entityId) => UnityEditor.EditorUtility.InstanceIDToObject(entityId);
         public static EntityId GetEntityId(this Object obj) => obj.GetInstanceID();
         public static void CompressTexture(Texture2D texture, TextureFormat format, TextureCompressionQuality quality) => UnityEditor.EditorUtility.CompressTexture(texture, format, quality);
+        public static string OpenFilePanel(string title, string directory, string extension) => UnityEditor.EditorUtility.OpenFilePanel(title, directory, extension);
         public static string SaveFilePanel(string title, string directory, string defaultName, string extension) => UnityEditor.EditorUtility.SaveFilePanel(title, directory, defaultName, extension);
         public static string SaveFolderPanel(string title, string folder, string defaultName) => UnityEditor.EditorUtility.SaveFolderPanel(title, folder, defaultName);
         public static void DisplayCustomMenu(Rect position, GUIContent[] options, int selected, UnityEditor.EditorUtility.SelectMenuItemFunction callback, object userData) => UnityEditor.EditorUtility.DisplayCustomMenu(position, options, selected, callback, userData);

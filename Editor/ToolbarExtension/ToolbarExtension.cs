@@ -58,6 +58,8 @@ namespace jp.lilxyzw.editortoolbox
         [InitializeOnLoadMethod]
         private static void Init()
         {
+            if(Application.isBatchMode) return;
+
             EditorApplication.update -= GetVisualElements;
             EditorApplication.update += GetVisualElements;
             EditorToolboxSettingsEditor.update -= Resolve;
@@ -85,6 +87,8 @@ namespace jp.lilxyzw.editortoolbox
             [HarmonyLib.HarmonyPostfix]
             private static void Postfix(object __instance)
             {
+                if(Application.isBatchMode) return;
+
                 EditorApplication.update -= GetVisualElements;
                 EditorApplication.update += GetVisualElements;
             }
